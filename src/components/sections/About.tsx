@@ -6,7 +6,7 @@ const experience = [
     title: "Creative Engineer",
     company: "Helios Worldwide",
     dates: "2026 - Present",
-    description: "",
+    description: "In my current role, I help build and maintain websites for brands such as Esker Beauty, Spooge, and UCLA Health.",
   },
   {
     title: "Front End Engineer",

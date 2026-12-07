@@ -1,6 +1,5 @@
 import { Link, useParams } from "react-router-dom";
 import { getProjectBySlug, projects } from "../data/projects";
-import ProjectImage from "../components/ProjectImage";
 import Footer from "../components/sections/Footer";
 import NotFoundPage from "./NotFoundPage";
 
@@ -41,6 +40,51 @@ export default function ProjectDetailPage() {
             </div>
           )}
 
+          {project.introSections?.map((section) => (
+            <section key={section.heading} className="font-montserrat leading-relaxed max-w-3xl mb-8">
+              <h2 className="font-semibold uppercase tracking-[0.2em] text-sm mb-3">{section.heading}</h2>
+
+              {section.paragraphs && (
+                <div className="space-y-4">
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              )}
+
+              {section.bullets && (
+                <ul className="list-disc pl-5 mt-4 space-y-3">
+                  {section.bullets.map((bullet) => (
+                    <li key={bullet.title}>
+                      <strong className="font-semibold">{bullet.title}:</strong> {bullet.body}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+
+          {project.comparison && (
+            <div className="grid grid-cols-2 gap-4 md:gap-8 items-start mb-8">
+              {[
+                { label: "Old Website", src: project.comparison.before },
+                { label: "New Website", src: project.comparison.after },
+              ].map((shot) => (
+                <figure key={shot.label}>
+                  <figcaption className="font-montserrat font-semibold uppercase tracking-[0.2em] text-xs mb-2">
+                    {shot.label}
+                  </figcaption>
+                  <img
+                    src={shot.src}
+                    alt={`${project.name} ${shot.label.toLowerCase()} homepage`}
+                    loading="lazy"
+                    className="w-full h-auto border border-[#7C0116]/20"
+                  />
+                </figure>
+              ))}
+            </div>
+          )}
+
           {meta.length > 0 && (
             <dl className="flex flex-wrap gap-x-10 gap-y-4 mb-6 font-montserrat">
               {meta.map((item) => (
@@ -65,7 +109,6 @@ export default function ProjectDetailPage() {
           )}
         </header>
 
-        <ProjectImage project={project} className="aspect-[16/9] border-[#7C0116]/20 mb-16" />
 
         <div className="max-w-3xl font-montserrat leading-relaxed space-y-12">
           {project.overview && <p className="text-lg">{project.overview}</p>}

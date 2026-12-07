@@ -30,6 +30,18 @@ export type Project = {
   overview?: string;
   /** Free-form case study sections, rendered in order. */
   sections?: CaseStudySection[];
+  /** Small-header sections shown directly under the tool badges, in order. */
+  introSections?: IntroSection[];
+  /** Before/after screenshots shown side by side under the intro sections (paths in /public). */
+  comparison?: { before: string; after: string };
+};
+
+export type IntroSection = {
+  heading: string;
+  /** One string per paragraph. */
+  paragraphs?: string[];
+  /** Bulleted points; `title` is shown in bold before the text. */
+  bullets?: { title: string; body: string }[];
 };
 
 export const projects: Project[] = [
@@ -39,12 +51,37 @@ export const projects: Project[] = [
     description: "Redesigning a beloved Carlsbad pizza place website",
     tags: ["React", "JavaScript", "Tailwind CSS", "Claude"],
     liveUrl: "https://majestic-begonia-ac7c57.netlify.app/",
-    // Placeholder case study content: replace with your own write-up.
-    sections: [
-      { heading: "The Challenge", body: "Describe the problem the original site had and what the client needed." },
-      { heading: "My Approach", body: "Walk through your design and development process." },
-      { heading: "The Outcome", body: "Share the results, what you learned, or what's next." },
+    image: "/ThatPizzaPlace_89.webp",
+    introSections: [
+      {
+        heading: "Project Overview",
+        paragraphs: [
+          "That Pizza Place is a beloved local pizza place in Carlsbad, California. Established in 1978, the restaurant temporarily closed during the pandemic. Four local friends couldn't bear to see the place closed, so they made it their mission to bring it back to life. Now the pizza place continues to be a local favorite and is going strong. However, I felt that their website presented an opportunity to be more engaging and user friendly.",
+          "The goal of this redesign was to improve navigation and make it easier for customers to explore the menu and place orders.",
+        ],
+      },
+      {
+        heading: "Design Approach",
+        paragraphs: [
+          "I focused on simplifying the navigation and making the most important customer actions immediately accessible.",
+        ],
+        bullets: [
+          {
+            title: "Streamlined Navigation",
+            body: "Replaced the oversized logo with an alternative brand mark to create more breathing room in the header and prevent the navigation from obstructing the initial viewport.",
+          },
+          {
+            title: "Clearer Calls to Action",
+            body: "Introduced two prominent CTA buttons in the hero section: \"Order Online\" and \"View Menu.\" This gives customers two direct paths depending on whether they're ready to order or still exploring their options.",
+          },
+          {
+            title: "Improved First Impression",
+            body: "Refocused the hero section to communicate the restaurant's personality while making key information and actions easier to find.",
+          },
+        ],
+      },
     ],
+    comparison: { before: "/oldwebsite.png", after: "/newwebsite.png" },
   },
   {
     slug: "tubby-todd",
@@ -52,12 +89,14 @@ export const projects: Project[] = [
     description: "Contributed to Tubby Todd's e-commerce experience",
     tags: ["Shopify", "Liquid", "JavaScript"],
     liveUrl: "https://tubbytodd.com/",
+    image: "/tubby-todd.jpeg",
   },
   {
     slug: "esker-beauty",
     name: "Esker Beauty",
     description: "Coming Soon",
     tags: [],
+    image: "/EskerBeauty.jpeg",
     comingSoon: true,
   },
   {
@@ -65,6 +104,7 @@ export const projects: Project[] = [
     name: "Preserve Magazine",
     description: "Coming Soon",
     tags: [],
+    image: "/preservemag.avif",
     comingSoon: true,
   },
 ];
